@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แนะนำงานบริการ | สาขาวิชาวิศวกรรมเครื่องจักรกลเกษตร</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #0ea5e9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+      --transition: all 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Sarabun", "Noto Sans Thai", "Tahoma", "Segoe UI", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      background: var(--primary);
+      color: #ffffff !important;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0284c7 100%);
+      color: #ffffff;
+      padding: 76px 0 84px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 740px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+      line-height: 1.3;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 30px;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background: #f1f5f9;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .btn-accent {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-accent:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Section */
+    .section {
+      padding: 68px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 44px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Services Grid (4 Cards) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: #bfdbfe;
+    }
+
+    .service-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text-main);
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      flex-grow: 1;
+      margin-bottom: 18px;
+    }
+
+    .service-meta {
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+      background: #f1f5f9;
+      padding: 6px 10px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .service-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .service-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 32px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+    }
+
+    .contact-info h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .contact-info > p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .info-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .info-item strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+
+    .info-item span {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .contact-form {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.93rem;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      background: #ffffff;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .form-status {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .form-status.success {
+      display: block;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    /* Footer */
+    footer {
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: var(--radius);
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+      position: relative;
+      animation: fadeUp 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #f1f5f9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+    }
+
+    .modal h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      padding-right: 32px;
+    }
+
+    .modal p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .modal ul {
+      margin: 0 0 22px 20px;
+      color: var(--text-main);
+    }
+
+    .modal li {
+      margin-bottom: 6px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 20px 20px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 12px 4px;
+        border-bottom: 1px solid #f1f5f9;
+      }
+
+      .nav-cta {
+        margin-top: 10px;
+        text-align: center;
+      }
+
+      .hero {
+        padding: 56px 0 64px;
+      }
+
+      .contact-box {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ส่วนแถบนำทาง -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l7-4 7 4v14"/>
+            <path d="M9 21v-6h6v6"/>
+          </svg>
+        </span>
+        <span>สาขาวิชาวิศวกรรมเครื่องจักรกลเกษตร</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#top">หน้าหลัก</a></li>
+        <li><a href="#services">งานบริการ</a></li>
+        <li><a href="#contact" class="nav-cta">ติดต่อเรา</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ส่วนหัว (Hero Header) -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">งานบริการวิชาการและวิศวกรรมเกษตร • ทันสมัย แม่นยำ เพื่อเกษตรกรไทย</div>
+        <h1>ศูนย์แนะนำงานบริการ<br>สาขาวิชาวิศวกรรมเครื่องจักรกลเกษตร</h1>
+        <p>
+          มุ่งมั่นถ่ายทอดองค์ความรู้และให้บริการด้านวิศวกรรมเครื่องจักรกลเกษตรอย่างครบวงจร
+          ทั้งการให้คำปรึกษา การทดสอบสมรรถนะ การออกแบบพัฒนาต้นแบบ และการฝึกอบรมเชิงปฏิบัติการ
+        </p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-primary">ดูรายการบริการทั้ง 4 ด้าน</a>
+          <a href="#contact" class="btn btn-outline">ติดต่อเจ้าหน้าที่</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ส่วนรายการบริการ 4 อย่างเป็นการ์ด -->
+  <main>
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">OUR SERVICES</span>
+          <h2>รายการงานบริการของเรา</h2>
+          <p>เลือกดูรายละเอียดบริการที่ต้องการ หรือคลิกขอรับคำแนะนำเพิ่มเติมได้ทันที</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- การ์ดที่ 1 -->
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3>1. งานให้คำปรึกษาด้านเครื่องจักรกลเกษตร</h3>
+            <p>ให้คำแนะนำการเลือกใช้ ปรับปรุง บำรุงรักษาเครื่องจักรกลเกษตร และเทคโนโลยีเกษตรอัจฉริยะ</p>
+            <span class="service-meta">ให้บริการในวัน-เวลาราชการ</span>
+            <button class="service-btn" data-service="consult">ดูรายละเอียด</button>
+          </article>
+
+          <!-- การ์ดที่ 2 -->
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </div>
+            <h3>2. งานทดสอบและประเมินสมรรถนะเครื่องจักร</h3>
+            <p>บริการทดสอบ ตรวจวัดประสิทธิภาพเครื่องจักรกลการเกษตร เครื่องมือเก็บเกี่ยว และระบบหลังการเก็บเกี่ยว</p>
+            <span class="service-meta">นัดหมายทดสอบตามรอบคิว</span>
+            <button class="service-btn" data-service="testing">ดูรายละเอียด</button>
+          </article>
+
+          <!-- การ์ดที่ 3 -->
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <h3>3. งานออกแบบและพัฒนาต้นแบบเครื่องมือเกษตร</h3>
+            <p>ออกแบบ สร้างต้นแบบ และปรับแต่งเครื่องจักรกลเกษตรให้เหมาะสมกับพื้นที่เพาะปลูกและวิสาหกิจชุมชน</p>
+            <span class="service-meta">ร่วมพัฒนาและวิจัยเชิงประยุกต์</span>
+            <button class="service-btn" data-service="prototype">ดูรายละเอียด</button>
+          </article>
+
+          <!-- การ์ดที่ 4 -->
+          <article class="service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            <h3>4. งานบริการวิชาการและการฝึกอบรม</h3>
+            <p>จัดอบรมเชิงปฏิบัติการ ถ่ายทอดเทคโนโลยีเครื่องจักรกลเกษตรและระบบอัตโนมัติทางการเกษตร</p>
+            <span class="service-meta">รองรับกลุ่มเกษตรกรและหน่วยงาน</span>
+            <button class="service-btn" data-service="training">ดูรายละเอียด</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ส่วนติดต่อเรา -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">CONTACT US</span>
+          <h2>ติดต่อสาขาวิชาวิศวกรรมเครื่องจักรกลเกษตร</h2>
+          <p>มีข้อสงสัย ต้องการขอรับคำปรึกษา หรือประสานงานบริการวิชาการ สามารถส่งข้อความหาเราได้ทันที</p>
+        </div>
+
+        <div class="contact-box">
+          <div class="contact-info">
+            <h3>ช่องทางการติดต่อโดยตรง</h3>
+            <p>คณาจารย์และเจ้าหน้าที่พร้อมดูแลและประสานงานให้คำแนะนำแก่ท่านในวันและเวลาทำการ</p>
+            <ul class="info-list">
+              <li class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>โทรศัพท์</strong>
+                  <span>02-000-0000 (ต่อ 101-104)</span>
+                </div>
+              </li>
+              <li class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                    <polyline points="22,6 12,13 2,6"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>อีเมล</strong>
+                  <span>ame-service@university.ac.th</span>
+                </div>
+              </li>
+              <li class="info-item">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>เวลาทำการ</strong>
+                  <span>วันจันทร์ - ศุกร์ เวลา 08.30 - 16.30 น. (เว้นวันหยุดราชการ)</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label for="fullName">ชื่อ - นามสกุล</label>
+              <input type="text" id="fullName" placeholder="กรอกชื่อ-นามสกุลของคุณ" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">เบอร์โทรศัพท์ / อีเมลติดต่อกลับ</label>
+              <input type="text" id="phone" placeholder="เช่น 08x-xxx-xxxx หรืออีเมล" required>
+            </div>
+            <div class="form-group">
+              <label for="serviceTopic">บริการที่ต้องการติดต่อ</label>
+              <select id="serviceTopic">
+                <option value="งานให้คำปรึกษาด้านเครื่องจักรกลเกษตร">1. งานให้คำปรึกษาด้านเครื่องจักรกลเกษตร</option>
+                <option value="งานทดสอบและประเมินสมรรถนะเครื่องจักร">2. งานทดสอบและประเมินสมรรถนะเครื่องจักร</option>
+                <option value="งานออกแบบและพัฒนาต้นแบบเครื่องมือเกษตร">3. งานออกแบบและพัฒนาต้นแบบเครื่องมือเกษตร</option>
+                <option value="งานบริการวิชาการและการฝึกอบรม">4. งานบริการวิชาการและการฝึกอบรม</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="message">รายละเอียดเพิ่มเติม</label>
+              <textarea id="message" rows="3" placeholder="ระบุเรื่องที่ต้องการสอบถามหรือติดต่อ..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-accent" style="width: 100%;">ส่งข้อมูลติดต่อ</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 สาขาวิชาวิศวกรรมเครื่องจักรกลเกษตร — หน้าเว็บแนะนำงานบริการ (แก้ไขข้อมูลติดต่อได้ในไฟล์ index.html)
+    </div>
+  </footer>
+
+  <!-- หน้าต่างแสดงรายละเอียดบริการ (Modal) -->
+  <div class="modal-backdrop" id="serviceModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="ปิดหน้าต่าง">✕</button>
+      <h3 id="modalTitle">รายละเอียดบริการ</h3>
+      <p id="modalDesc"></p>
+      <ul id="modalList"></ul>
+      <button class="btn btn-accent" id="modalContactBtn" style="width: 100%;">ติดต่อขอรับบริการนี้</button>
+    </div>
+  </div>
+
+  <script>
+    // ข้อมูลรายละเอียดของบริการทั้ง 4 ด้าน
+    const serviceDetails = {
+      consult: {
+        title: "1. งานให้คำปรึกษาด้านเครื่องจักรกลเกษตร",
+        selectValue: "งานให้คำปรึกษาด้านเครื่องจักรกลเกษตร",
+        desc: "บริการให้คำแนะนำเชิงวิศวกรรมสำหรับการเลือกใช้ ปรับตั้ง และบำรุงรักษาเครื่องจักรกลเกษตรอย่างเหมาะสม",
+        items: [
+          "ให้คำปรึกษาด้านเครื่องยนต์เกษตร รถแทรกเตอร์ และอุปกรณ์ต่อพ่วง",
+          "แนะนำการประยุกต์ใช้เซนเซอร์ โดรน และระบบเกษตรแม่นยำ",
+          "วิเคราะห์ปัญหาหน้างานและแนวทางการลดต้นทุนแรงงาน"
+        ]
+      },
+      testing: {
+        title: "2. งานทดสอบและประเมินสมรรถนะเครื่องจักร",
+        selectValue: "งานทดสอบและประเมินสมรรถนะเครื่องจักร",
+        desc: "ตรวจวัดและประเมินประสิทธิภาพการทำงานของเครื่องจักรกลเกษตรและระบบหลังการเก็บเกี่ยวตามหลักวิศวกรรม",
+        items: [
+          "ทดสอบกำลังงาน อัตราการทำงาน และความสิ้นเปลืองพลังงาน",
+          "ประเมินความสูญเสียของเครื่องเก็บเกี่ยวและเครื่องแปรรูปผลผลิต",
+          "สรุปผลรายงานการทดสอบเพื่อใช้พัฒนาหรือรับรองคุณภาพ"
+        ]
+      },
+      prototype: {
+        title: "3. งานออกแบบและพัฒนาต้นแบบเครื่องมือเกษตร",
+        selectValue: "งานออกแบบและพัฒนาต้นแบบเครื่องมือเกษตร",
+        desc: "ร่วมออกแบบ วิจัย และสร้างต้นแบบเครื่องจักรกลเกษตรที่ตอบโจทย์พืชเศรษฐกิจและสภาพพื้นที่จริง",
+        items: [
+          "ออกแบบชิ้นส่วนและระบบกลไกด้วยซอฟต์แวร์วิศวกรรม (CAD)",
+          "สร้างและทดสอบต้นแบบร่วมกับเกษตรกรหรือผู้ประกอบการ",
+          "ปรับปรุงเครื่องมือเดิมให้ใช้งานสะดวกและปลอดภัยยิ่งขึ้น"
+        ]
+      },
+      training: {
+        title: "4. งานบริการวิชาการและการฝึกอบรม",
+        selectValue: "งานบริการวิชาการและการฝึกอบรม",
+        desc: "จัดอบรมเชิงปฏิบัติการและถ่ายทอดองค์ความรู้ด้านเครื่องจักรกลเกษตรสำหรับชุมชนและภาคอุตสาหกรรม",
+        items: [
+          "อบรมการใช้งานและซ่อมบำรุงเครื่องจักรกลเกษตรอย่างถูกวิธี",
+          "เวิร์กชอปเทคโนโลยีเกษตรอัจฉริยะและระบบอัตโนมัติ",
+          "จัดวิทยากรและศึกษาดูงานห้องปฏิบัติการวิศวกรรมเครื่องจักรกลเกษตร"
+        ]
+      }
+    };
+
+    // เมนูมือถือ
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("active");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    // จัดการ Modal รายละเอียดบริการ
+    const modal = document.getElementById("serviceModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalList = document.getElementById("modalList");
+    const modalClose = document.getElementById("modalClose");
+    const modalContactBtn = document.getElementById("modalContactBtn");
+    const serviceTopicSelect = document.getElementById("serviceTopic");
+
+    let currentSelectValue = "";
+
+    document.querySelectorAll(".service-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.getAttribute("data-service");
+        const detail = serviceDetails[key];
+        if (!detail) return;
+
+        modalTitle.textContent = detail.title;
+        modalDesc.textContent = detail.desc;
+        modalList.innerHTML = detail.items.map((item) => `<li>${item}</li>`).join("");
+        currentSelectValue = detail.selectValue;
+        modal.classList.add("open");
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    modalContactBtn.addEventListener("click", () => {
+      if (currentSelectValue) {
+        serviceTopicSelect.value = currentSelectValue;
+      }
+      closeModal();
+      document.getElementById("contact").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("fullName").focus();
+    });
+
+    // จัดการฟอร์มติดต่อ (แสดงผลยืนยันทันทีโดยไม่ต้องใช้เซิร์ฟเวอร์)
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const topic = serviceTopicSelect.value;
+
+      formStatus.className = "form-status success";
+      formStatus.textContent = `ขอบคุณคุณ ${name} ระบบได้รับข้อมูลเรื่อง "${topic}" เรียบร้อยแล้ว (ตัวอย่างการทำงานแบบออฟไลน์)`;
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
